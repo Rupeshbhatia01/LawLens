@@ -5,9 +5,10 @@ import { useRouter } from "next/navigation";
 import { Scale } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
+export const dynamic = "force-dynamic";
+
 export default function LoginPage() {
   const router = useRouter();
-  const supabase = createClient();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,6 +22,7 @@ export default function LoginPage() {
     setMessage("");
 
     try {
+      const supabase = createClient();
       if (isSignUp) {
         const { error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
